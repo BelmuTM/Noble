@@ -47,6 +47,7 @@
     in vec4 vertexColor;
 
     void main() {
+        
         float viewDistance = length(scenePosition);
         
         if (viewDistance < DH_SHADOWS_CLIP_DISTANCE * far) {

@@ -98,6 +98,7 @@
     #endif
 
     void main() {
+        
         vec4 albedoTexture = texture(gtexture, textureCoords);
         
         albedoTexture.rgb *= vertexColor.rgb;

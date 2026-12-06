@@ -26,7 +26,7 @@
 
 /* ATMOSPHERIC CONSTANTS */
 
-const float atmosphereLowerOffset = -5e3;
+const float atmosphereLowerOffset = -5e3; // Meters (m)
 
 const float planetRadius          = 6371e3;                               // Meters (m)
 const float atmosphereLowerRadius = planetRadius + atmosphereLowerOffset; // Meters (m)
@@ -35,7 +35,7 @@ const float atmosphereUpperRadius = planetRadius + 110e3;                 // Met
 const vec2 scaleHeights    = vec2(8.40, 1.25) * km_to_m; // Meters (m)
 const vec2 invScaleHeights = 1.0 / scaleHeights;
 
-const float mieScatteringAlbedo = 0.9;
+const float mieScatteringAlbedo = 0.9;        // Percents (%)
 const float mieAnisotropyFactor = 2346.25355; // energy term e (unitless)
 
 const float ozonePeakDensity    = 5e-6; // Parts per million (ppm)
@@ -149,19 +149,19 @@ const float thetaStar = radians(90.0 - altitudeStar);
 
 const vec3 starVector = normalize(vec3(sin(thetaStar) * cos(phiStar), cos(thetaStar), sin(thetaStar) * sin(phiStar)));
 
-const float starRadius   = 2.171e11;
-const float starDistance = 6.07852e12;
+const float starRadius   = 2.171e11;   // Meters (m)
+const float starDistance = 6.07852e12; // Meters (m)
 
 // Sun
 
-const float sunRadius   = 6.9634e8;
-const float sunDistance = 1.496e11;
+const float sunRadius   = 6.9634e8; // Meters (m)
+const float sunDistance = 1.496e11; // Meters (m)
 
 // Moon
 
-const float moonRadius   = 1.7374e6;
-const float moonDistance = 3.8440e8;
-const float moonAlbedo   = 0.12; // The full Moon reflects approximately 11-14% of the Sun's emitted light 
+const float moonRadius   = 1.7374e6; // Meters (m)
+const float moonDistance = 3.8440e8; // Meters (m)
+const float moonAlbedo   = 0.12;     // The full Moon reflects approximately 11-14% of the Sun's emitted light 
 
 // Angular radii
 
@@ -190,6 +190,7 @@ vec3 fictiveSunVector = getFictiveSunVector();
 // Analytically computes the Lambertian angular term for the Moon's BRDF
 // This way, Moon phases affect its radiance
 float lambertPhase() {
+    
     float phaseAngle = acos(clamp(dot(-moonVector, fictiveSunVector), -1.0, 1.0));
 
     return (sin(phaseAngle) + (PI - phaseAngle) * cos(phaseAngle)) * RCP_PI;

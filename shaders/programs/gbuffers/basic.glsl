@@ -57,6 +57,7 @@
     uniform sampler2D gtexture;
 
     void main() {
+        
         color = vec4(0.0);
 
         #if DOWNSCALED_RENDERING == 1

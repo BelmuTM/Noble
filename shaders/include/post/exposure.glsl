@@ -48,7 +48,7 @@ float computeExposure(float averageLuminance) {
 
     #endif
 
-    return exposure;
+    return clamp(exposure, minExposure, maxExposure);
 }
 
 float fetchCurrentExposure() {

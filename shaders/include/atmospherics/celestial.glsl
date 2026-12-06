@@ -72,6 +72,7 @@ vec3 physicalSun(vec3 sceneDirection) {
 }
 
 vec3 physicalMoon(vec3 sceneDirection) {
+
     vec2 sphere = intersectSphere(-moonVector, sceneDirection, moonAngularRadius);
 
     if (sphere.y >= 0.0) {
@@ -91,6 +92,7 @@ vec3 physicalStar(vec3 sceneDirection) {
 }
 
 vec3 renderAtmosphere(vec2 coords, vec3 viewPosition, vec3 directIlluminance, vec3 skyIlluminance) {
+
     vec3 sceneDirection = normalize(viewToWorld(viewPosition));
 
     vec3 atmosphere = textureBicubic(ATMOSPHERE_BUFFER, saturate(projectSphere(sceneDirection))).rgb;
@@ -115,6 +117,7 @@ vec3 renderAtmosphere(vec2 coords, vec3 viewPosition, vec3 directIlluminance, ve
 }
 
 vec3 renderCelestialBodies(vec2 coords, vec3 viewPosition) {
+    
     vec3 sceneDirection = normalize(viewToWorld(viewPosition));
 
     vec3 celestialBodies = vec3(0.0);

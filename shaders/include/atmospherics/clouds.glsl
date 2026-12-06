@@ -178,7 +178,9 @@ float worley(vec2 coords) {
 float calculateCloudsDensity(vec3 position, CloudLayer layer, bool isLowerLayer) {
     
     // The ray's height relative to the clouds thickness
-    float heightPercentage = (position.y - (planetRadius + layer.altitude)) / layer.thickness;
+    float heightPercentage = (length(position) - (planetRadius + layer.altitude)) / layer.thickness;
+
+    if (heightPercentage < 0.0 || heightPercentage > 1.0) return 0.0;
 
     position += wind * TIME;
 

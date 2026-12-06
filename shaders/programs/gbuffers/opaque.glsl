@@ -135,36 +135,18 @@
             #include "/include/material/rain_puddles.glsl"
 
         #endif
+
+        #if DIRECTIONAL_LIGHTMAP == 1
+
+            #include "/include/fragment/directional_lightmap.glsl"
+
+        #endif
         
     #endif
 
     #if defined PROGRAM_ENTITY
         uniform int entityId;
         uniform vec4 entityColor;
-    #endif
-
-    #if DIRECTIONAL_LIGHTMAP == 1 && !defined PROGRAM_BLOCK && !defined PROGRAM_BEACONBEAM
-
-        vec2 computeLightmap(vec3 scenePosition, vec3 textureNormal) {
-            // Thanks ninjamike1211 for the help
-            vec2 lightmap = lightmapCoords;
-
-            vec2 blocklightDeriv = vec2(dFdx(lightmap.x), dFdy(lightmap.x));
-            vec2 skylightDeriv   = vec2(dFdx(lightmap.y), dFdy(lightmap.y));
-
-            if (lengthSqr(blocklightDeriv) > 1e-10) {
-                vec3 lightmapVectorX = normalize(dFdx(scenePosition) * blocklightDeriv.x + dFdy(scenePosition) * blocklightDeriv.y);
-
-                lightmap.x *= saturate(dot(lightmapVectorX, textureNormal) + 0.8) * 0.35 + 0.75;
-            } else {
-                lightmap.x *= saturate(dot(tbn[2], textureNormal) + 0.8);
-            }
-
-            lightmap.y *= saturate(dot(vec3(0.0, 1.0, 0.0), textureNormal) + 0.8) * 0.35 + 0.75;
-        
-            return any(isnan(lightmap)) || any(lessThan(lightmap, vec2(0.0))) ? lightmapCoords : lightmap;
-        }
-
     #endif
 
     void main() {
@@ -231,7 +213,13 @@
             return;
         }
 
+        #if WHITE_WORLD == 1
+            albedoTexture.rgb = vec3(1.0);
+        #endif
+
         // LabPBR data decoding
+
+        vec2 lightmap = lightmapCoords;
 
         vec4 normalTexture = texture(normals, coords);
 
@@ -241,17 +229,11 @@
             vec4 specularTexture = vec4(0.0);
         #endif
 
-        vec2 lightmap = lightmapCoords;
-
         float F0 		 = max(minF0, specularTexture.y);
         float ao 		 = normalTexture.z;
         float roughness  = saturate(hardcodedRoughness != 0.0 ? hardcodedRoughness : 1.0 - specularTexture.x);
         float emission   = specularTexture.w * maxFloat8 < 254.5 ? specularTexture.w : 0.0;
         float subsurface = saturate(specularTexture.z * (maxFloat8 / 190.0) - (65.0 / 190.0));
-
-        #if WHITE_WORLD == 1
-            albedoTexture.rgb = vec3(1.0);
-        #endif
 
         vec3 normal = tbn[2];
 
@@ -265,7 +247,7 @@
                 normal.z  = fastSqrtN1(1.0 - saturate(dot(normal.xy, normal.xy)));
                 normal    = tbn * normal;
 
-                #if DIRECTIONAL_LIGHTMAP == 1 && !defined PROGRAM_BLOCK
+                #if DIRECTIONAL_LIGHTMAP == 1 && defined PROGRAM_TERRAIN
 
                     lightmap = computeLightmap(scenePosition, normalize(normal));
 
